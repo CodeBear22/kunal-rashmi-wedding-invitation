@@ -217,7 +217,18 @@
   #inviteFlap.opened{ transform:scaleY(0); }
   #inviteFlapBack{ transform-origin:100px 156px; transform:scaleY(0); transition:transform .3s cubic-bezier(.3,.6,.3,1); }
   #inviteFlapBack.opened{ transform:scaleY(1); }
-  #inviteCardInner.opened{ transform:rotate(0deg) translate(0px,-34px) scale(1.04); }
+  #inviteCardInner{
+    transform-origin:100px 150px;
+    opacity:0;
+    pointer-events:none;
+    transform:rotate(-4deg) translate(0px, 22px) scale(0.95);
+    transition:transform .7s cubic-bezier(.2,.8,.3,1), opacity .25s ease .25s;
+  }
+  #inviteCardInner.opened{
+    opacity:1;
+    transform:rotate(0deg) translate(0px,-34px) scale(1.04);
+    transition:transform .7s cubic-bezier(.2,.8,.3,1), opacity .25s ease;
+  }
   #inviteSeal.opened{ opacity:0; transform:translateY(10px) scale(0.85); }
 
   /* ---------- Letter overlay (card that is pulled out of the envelope) ---------- */
@@ -528,6 +539,22 @@
         "venueLine": "Community Hall, Amba G Residency, Indirapuram"
       },
       {
+        "title": "घुड़चढ़ी समारोह",
+        "titleEnglish": "GHUDCHADI CEREMONY",
+        "dateDisplay": "15 फ़रवरी 2027, सोमवार",
+        "dateISO": "2027-02-15T15:00:00+05:30",
+        "timeDisplay": "सायं 3:00 बजे",
+        "venueLine": "Community Hall, Amba G Residency, Indirapuram"
+      },
+      {
+        "title": "बारात प्रस्थान",
+        "titleEnglish": "BARAAT ASSEMBLY",
+        "dateDisplay": "15 फ़रवरी 2027, सोमवार",
+        "dateISO": "2027-02-15T17:30:00+05:30",
+        "timeDisplay": "सायं 5:30 बजे",
+        "venueLine": "Royal Dreams, Vedanta Farm, Ghaziabad"
+      },
+      {
         "title": "विवाह समारोह",
         "titleEnglish": "WEDDING CEREMONY",
         "dateDisplay": "15 फ़रवरी 2027, सोमवार",
@@ -641,7 +668,7 @@
           <path d="M26 156 L100 104 L174 156" fill="none" stroke="#00000030" stroke-width="1"/>
         </g>
 
-        <g id="inviteCardInner" transform="rotate(-7 100 150)" style="transform-origin:100px 150px; transition:transform .7s cubic-bezier(.2,.8,.3,1);">
+        <g id="inviteCardInner">
           <rect x="52" y="74" width="98" height="118" rx="2.5" fill="url(#cardPaper)" filter="url(#ds2)"/>
           <rect x="52" y="74" width="98" height="118" rx="2.5" fill="none" stroke="#00000018" stroke-width="0.8"/>
           <rect x="58" y="80" width="86" height="106" fill="none" stroke="#C9A34E" stroke-width="0.6" opacity="0.45"/>
@@ -1688,7 +1715,7 @@
           inviteState = 'open';
           hintState.update();
         }, 850);
-      }, 1000);
+      }, 1400); // 900ms full-screen expand + 500ms hold
     }, 1250);
   }
 
